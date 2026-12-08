@@ -1,6 +1,8 @@
 # Datalystic Core
 
-Public website for [datalysticcore.org](https://datalysticcore.org). It is a static frontend. There is no backend and no real member login.
+**Live site:** [https://datalystic-core.vercel.app/](https://datalystic-core.vercel.app/)
+
+Open that link to browse the public website. The planned domain is [datalysticcore.org](https://datalysticcore.org). This repository is the static frontend. There is no backend and no real member login.
 
 Datalystic Core is an independent, interdisciplinary community centred on Data Science. The working tagline is **Where Data Meets Disciplines**. Data Science is the common ground, not the boundary.
 
@@ -25,7 +27,7 @@ npm run preview
 The build is a static export.
 
 - **Netlify:** `netlify.toml` already sets the build command to `npm run build` and the publish folder to `dist`.
-- **Vercel:** import this folder, use the Astro preset, and keep the output as static. The site URL in `astro.config.mjs` is `https://datalysticcore.org`.
+- **Vercel:** the live site is [https://datalystic-core.vercel.app/](https://datalystic-core.vercel.app/). The Astro preset is set in `vercel.json`. The future domain in `astro.config.mjs` is `https://datalysticcore.org`.
 
 ## Edit content
 
