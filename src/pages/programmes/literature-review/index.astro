@@ -1,0 +1,9 @@
+---
+import Layout from "../../../layouts/Site.astro";
+import body from "../../../generated/literature-review.html?raw";
+import { getPage } from "../../../content/pages";
+const page = getPage("/programmes/literature-review");
+---
+<Layout title={page.title} description={page.description}>
+  <Fragment set:html={body} />
+</Layout>

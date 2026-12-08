@@ -1,0 +1,9 @@
+---
+import Layout from "../../layouts/Portal.astro";
+import body from "../../generated/portal.html?raw";
+import { getPage } from "../../content/pages";
+const page = getPage("/portal");
+---
+<Layout title={page.title} description={page.description}>
+  <Fragment set:html={body} />
+</Layout>

@@ -1,0 +1,30 @@
+---
+import Base from "./Base.astro";
+import header from "../generated/header.html?raw";
+import drawer from "../generated/drawer.html?raw";
+import footer from "../generated/footer.html?raw";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <a class="skip" href="#content">Skip to content</a>
+  <Fragment set:html={header} />
+  <Fragment set:html={drawer} />
+  <slot />
+  <Fragment set:html={footer} />
+  <div class="search-pop" id="search-pop" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the site">
+      <label class="field">
+        <span class="mini-label">Search</span>
+        <input id="search-input" class="input" type="search" placeholder="Search the site" style="margin-top:8px" />
+      </label>
+      <ul id="search-results"></ul>
+    </div>
+  </div>
+</Base>

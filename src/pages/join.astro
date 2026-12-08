@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Site.astro";
+import body from "../generated/join.html?raw";
+import { getPage } from "../content/pages";
+const page = getPage("/join");
+---
+<Layout title={page.title} description={page.description}>
+  <Fragment set:html={body} />
+</Layout>

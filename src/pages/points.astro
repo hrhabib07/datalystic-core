@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Site.astro";
+import body from "../generated/points.html?raw";
+import { getPage } from "../content/pages";
+const page = getPage("/points");
+---
+<Layout title={page.title} description={page.description}>
+  <Fragment set:html={body} />
+</Layout>

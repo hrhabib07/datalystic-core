@@ -1,0 +1,174 @@
+/* Behaviour and accessibility on top of the approved design tokens. */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coffee);
+  outline-offset: 3px;
+}
+
+.header :focus-visible,
+.drawer :focus-visible {
+  outline-color: var(--coffee);
+}
+
+.chip.on,
+.chip[aria-pressed="true"] {
+  background: var(--coffee);
+  color: #fff;
+}
+
+select.select {
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--coffee);
+  flex: none;
+  margin-top: 2px;
+}
+
+.form-success {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.form-success b {
+  display: block;
+  font-family: var(--f-head);
+  margin-bottom: 4px;
+}
+
+.search-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(9, 6, 4, 0.45);
+  display: grid;
+  align-items: start;
+  justify-content: center;
+  padding: 12vh 20px 20px;
+}
+
+.search-pop[hidden] {
+  display: none;
+}
+
+.search-panel {
+  width: min(640px, 100%);
+  background: var(--paper);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  padding: 18px;
+}
+
+.search-panel ul {
+  list-style: none;
+  margin-top: 12px;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.search-panel li a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.search-panel li a:hover,
+.search-panel li a[aria-selected="true"] {
+  background: var(--sand);
+}
+
+.search-panel small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.drawer .search-hits {
+  list-style: none;
+  margin: 8px 0 0;
+}
+
+.drawer .search-hits a {
+  display: block;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nav-open {
+  overflow: hidden;
+}
+
+@media (min-width: 1101px) {
+  .header:has(.nav a[data-dd="about"]:hover) .dd-about,
+  .header:has(.nav a[data-dd="about"]:focus-visible) .dd-about,
+  .header:has(.dd-about:hover) .dd-about,
+  .header:has(.dd-about:focus-within) .dd-about,
+  .header.open-about .dd-about,
+  .header:has(.nav a[data-dd="teams"]:hover) .dd-teams,
+  .header:has(.nav a[data-dd="teams"]:focus-visible) .dd-teams,
+  .header:has(.dd-teams:hover) .dd-teams,
+  .header:has(.dd-teams:focus-within) .dd-teams,
+  .header.open-teams .dd-teams,
+  .header:has(.nav a[data-dd="programmes"]:hover) .dd-programmes,
+  .header:has(.nav a[data-dd="programmes"]:focus-visible) .dd-programmes,
+  .header:has(.dd-programmes:hover) .dd-programmes,
+  .header:has(.dd-programmes:focus-within) .dd-programmes,
+  .header.open-programmes .dd-programmes,
+  .header:has(.nav a[data-dd="recognition"]:hover) .dd-recognition,
+  .header:has(.nav a[data-dd="recognition"]:focus-visible) .dd-recognition,
+  .header:has(.dd-recognition:hover) .dd-recognition,
+  .header:has(.dd-recognition:focus-within) .dd-recognition,
+  .header.open-recognition .dd-recognition,
+  .header:has(.nav a[data-dd="updates"]:hover) .dd-updates,
+  .header:has(.nav a[data-dd="updates"]:focus-visible) .dd-updates,
+  .header:has(.dd-updates:hover) .dd-updates,
+  .header:has(.dd-updates:focus-within) .dd-updates,
+  .header.open-updates .dd-updates {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .card.hover:hover {
+    transform: none;
+  }
+}
